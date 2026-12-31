@@ -16,7 +16,7 @@ export default function Page() {
           <TransactionChart
             showYAxis={false}
             type="amount"
-            className="sm:hidden"
+            className="mt-12 sm:hidden"
           />
           <TransactionChart
             yAxisWidth={70}

@@ -183,7 +183,7 @@ export default function Billing() {
           </div>
         </div>
       </section>
-      <Divider />
+      <Divider className="my-10" />
       <section aria-labelledby="payment-method-heading">
         <div className="grid grid-cols-1 gap-x-14 gap-y-8 md:grid-cols-3">
           <div>
@@ -292,7 +292,7 @@ export default function Billing() {
                         </SelectContent>
                       </Select>
                     </div>
-                    <DialogFooter className="mt-6">
+                    <DialogFooter>
                       <DialogClose asChild>
                         <Button
                           className="mt-2 w-full sm:mt-0 sm:w-fit"
@@ -366,7 +366,7 @@ export default function Billing() {
           </div>
         </div>
       </section>
-      <Divider />
+      <Divider className="my-10" />
       <section aria-labelledby="billing-address-heading">
         <div className="grid grid-cols-1 gap-x-14 gap-y-8 md:grid-cols-3">
           <div>

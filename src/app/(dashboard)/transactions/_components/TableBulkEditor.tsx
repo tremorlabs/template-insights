@@ -7,14 +7,16 @@ import {
   CommandBarSeperator,
   CommandBarValue,
 } from "@/components/CommandBar"
-import { RowSelectionState, Table } from "@tanstack/react-table"
+import { RowData, RowSelectionState, Table } from "@tanstack/react-table"
 
-type DataTableBulkEditorProps<TData> = {
-  table: Table<TData>
+import { Features } from "./features"
+
+type DataTableBulkEditorProps<TData extends RowData> = {
+  table: Table<Features, TData>
   rowSelection: RowSelectionState
 }
 
-function DataTableBulkEditor<TData>({
+function DataTableBulkEditor<TData extends RowData>({
   table,
   rowSelection,
 }: DataTableBulkEditorProps<TData>) {

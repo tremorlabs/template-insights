@@ -2,13 +2,14 @@
 import { getColumns } from "@/app/(dashboard)/transactions/_components/Columns"
 import { DataTable } from "@/app/(dashboard)/transactions/_components/DataTable"
 import { DataTableDrawer } from "@/app/(dashboard)/transactions/_components/DataTableDrawer"
+import { Features } from "@/app/(dashboard)/transactions/_components/features"
 import { Transaction } from "@/data/schema"
 import { transactions } from "@/data/transactions"
 import { Row } from "@tanstack/react-table"
 import React from "react"
 
 export default function Example() {
-  const [row, setRow] = React.useState<Row<Transaction> | null>(null)
+  const [row, setRow] = React.useState<Row<Features, Transaction> | null>(null)
   const [isOpen, setIsOpen] = React.useState(false)
   const datas = row?.original
 
