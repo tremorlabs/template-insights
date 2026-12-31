@@ -624,7 +624,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
       return `${(value * 100).toFixed(0)}%`
     }
 
-    function onBarClick(data: any, _: any, event: React.MouseEvent) {
+    function onBarClick(data: any, dataKey: string, event: React.MouseEvent) {
       event.stopPropagation()
       if (!onValueChange) return
       if (deepEqual(activeBar, { ...data.payload, value: data.value })) {
@@ -632,14 +632,14 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
         setActiveBar(undefined)
         onValueChange?.(null)
       } else {
-        setActiveLegend(data.tooltipPayload?.[0]?.dataKey)
+        setActiveLegend(dataKey)
         setActiveBar({
           ...data.payload,
           value: data.value,
         })
         onValueChange?.({
           eventType: "bar",
-          categoryClicked: data.tooltipPayload?.[0]?.dataKey,
+          categoryClicked: dataKey,
           ...data.payload,
         })
       }
@@ -670,6 +670,10 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
         <ResponsiveContainer>
           <RechartsBarChart
             data={data}
+            // recharts 3 enables its keyboard layer by default: focusing the
+            // chart, for example by clicking a legend item, opens the tooltip on
+            // the first data point. Keep the recharts 2 behaviour.
+            accessibilityLayer={false}
             onClick={
               hasOnValueChange && (activeLegend || activeBar)
                 ? () => {
@@ -741,6 +745,9 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                 <Label
                   position="insideBottom"
                   offset={-20}
+                  // recharts 3 applies its default fill as an inline style, which
+                  // overrides the fill classes unless the prop is emptied
+                  fill=""
                   className="fill-gray-800 text-sm font-medium dark:fill-gray-200"
                 >
                   {xAxisLabel}
@@ -790,6 +797,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                   style={{ textAnchor: "middle" }}
                   angle={-90}
                   offset={-15}
+                  fill=""
                   className="fill-gray-800 text-sm font-medium dark:fill-gray-200"
                 >
                   {yAxisLabel}
@@ -800,7 +808,8 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
               wrapperStyle={{ outline: "none" }}
               isAnimationActive={true}
               animationDuration={100}
-              cursor={{ fill: "#d1d5db", opacity: "0.15" }}
+              // recharts 3 draws a stroke around the cursor unless it is unset
+              cursor={{ fill: "#d1d5db", opacity: "0.15", stroke: "none" }}
               offset={20}
               position={{
                 y: layout === "horizontal" ? 0 : undefined,
@@ -824,6 +833,9 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
             />
             {showLegend ? (
               <RechartsLegend
+                // recharts 3 sorts legend items by name by default; keep the order
+                // of `categories`
+                itemSorter={null}
                 verticalAlign="top"
                 height={legendHeight}
                 content={({ payload }) =>
@@ -862,7 +874,11 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                 shape={(props: any) =>
                   renderShape(props, activeBar, activeLegend, layout)
                 }
-                onClick={onBarClick}
+                // recharts 3 no longer passes `tooltipPayload` to the click
+                // handler, so the clicked category is bound here
+                onClick={(data: any, _: number, event: React.MouseEvent) =>
+                  onBarClick(data, category, event)
+                }
               />
             ))}
           </RechartsBarChart>
