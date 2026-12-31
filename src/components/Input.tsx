@@ -42,7 +42,7 @@ const inputStyles = tv({
     // number input
     enableStepper: {
       false:
-        "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
+        "[appearance:textfield]! [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
     },
   },
 })

@@ -4,7 +4,6 @@ import {
   createFilteredRowModel,
   createPaginatedRowModel,
   createSortedRowModel,
-  filterFn_arrIncludesSome,
   metaHelper,
   rowPaginationFeature,
   rowSelectionFeature,
@@ -19,6 +18,22 @@ type ColumnMeta = {
   displayName: string
 }
 
+// The built-in `arrIncludesSome` of TanStack Table v9 only matches cells that
+// hold an array. This keeps the v8 behavior, which also matches string cells.
+const arrIncludesSome = Object.assign(
+  (
+    row: { getValue: (columnId: string) => unknown },
+    columnId: string,
+    filterValue: unknown[],
+  ) => {
+    const value = row.getValue(columnId) as string | unknown[] | null
+    return filterValue.some((item) => value?.includes(item as never))
+  },
+  {
+    autoRemove: (value?: unknown[] | string | null) => !value?.length,
+  },
+)
+
 // TanStack Table v9 only exposes the APIs of features registered here.
 export const features = tableFeatures({
   columnFilteringFeature,
@@ -29,7 +44,7 @@ export const features = tableFeatures({
   filteredRowModel: createFilteredRowModel(),
   sortedRowModel: createSortedRowModel(),
   paginatedRowModel: createPaginatedRowModel(),
-  filterFns: { arrIncludesSome: filterFn_arrIncludesSome },
+  filterFns: { arrIncludesSome },
   sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
   columnMeta: metaHelper<ColumnMeta>(),
 })
