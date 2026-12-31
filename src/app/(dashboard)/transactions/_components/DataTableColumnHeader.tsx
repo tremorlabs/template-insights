@@ -1,15 +1,22 @@
-import { Column } from "@tanstack/react-table"
+import { CellData, Column, RowData } from "@tanstack/react-table"
 import { ChevronDown, ChevronUp } from "lucide-react"
 
 import { cx } from "@/lib/utils"
 
-interface DataTableColumnHeaderProps<TData, TValue>
-  extends React.HTMLAttributes<HTMLDivElement> {
-  column: Column<TData, TValue>
+import { Features } from "./features"
+
+interface DataTableColumnHeaderProps<
+  TData extends RowData,
+  TValue extends CellData,
+> extends React.HTMLAttributes<HTMLDivElement> {
+  column: Column<Features, TData, TValue>
   title: string
 }
 
-export function DataTableColumnHeader<TData, TValue>({
+export function DataTableColumnHeader<
+  TData extends RowData,
+  TValue extends CellData,
+>({
   column,
   title,
   className,
@@ -23,7 +30,7 @@ export function DataTableColumnHeader<TData, TValue>({
       onClick={column.getToggleSortingHandler()}
       className={cx(
         column.columnDef.enableSorting === true
-          ? "-mx-2 inline-flex cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1 hover:bg-gray-100 hover:dark:bg-gray-800"
+          ? "-mx-2 inline-flex cursor-pointer select-none items-center gap-2 rounded-md px-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-800"
           : "",
       )}
     >

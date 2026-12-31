@@ -13,7 +13,9 @@ function getSubtree(
   if (!asChild)
     return typeof content === "function" ? content(children) : content
 
-  const firstChild = React.Children.only(children) as React.ReactElement
+  const firstChild = React.Children.only(children) as React.ReactElement<{
+    children?: React.ReactNode
+  }>
   return React.cloneElement(firstChild, {
     children:
       typeof content === "function"
@@ -38,7 +40,7 @@ const TabNavigation = React.forwardRef<
     <NavigationMenuPrimitives.List
       className={cx(
         // base
-        "flex items-center justify-start whitespace-nowrap border-b [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "flex items-center justify-start whitespace-nowrap border-b scrollbar-none [&::-webkit-scrollbar]:hidden",
         // border color
         "border-gray-200 dark:border-gray-800",
         className,
@@ -78,12 +80,12 @@ const TabNavigationLink = React.forwardRef<
             // text color
             "text-gray-500 dark:text-gray-500",
             // hover
-            "group-hover:text-gray-700 group-hover:dark:text-gray-400",
+            "group-hover:text-gray-700 dark:group-hover:text-gray-400",
             // border hover
-            "group-hover:border-gray-300 group-hover:dark:border-gray-400",
+            "group-hover:border-gray-300 dark:group-hover:border-gray-400",
             // selected
-            "group-data-[active]:border-blue-600 group-data-[active]:text-blue-600",
-            "group-data-[active]:dark:border-blue-500 group-data-[active]:dark:text-blue-500",
+            "group-data-active:border-blue-600 group-data-active:text-blue-600",
+            "dark:group-data-active:border-blue-500 dark:group-data-active:text-blue-500",
             // disabled
             disabled
               ? "pointer-events-none text-gray-300 dark:text-gray-700"

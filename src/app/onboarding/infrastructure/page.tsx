@@ -274,7 +274,7 @@ export default function PricingCalculator() {
       <form onSubmit={handleSubmit} className="mt-8">
         <div className="flex flex-col gap-6">
           <fieldset
-            className="space-y-2 motion-safe:animate-revealBottom"
+            className="motion-safe:animate-revealBottom"
             style={{
               animationDuration: "500ms",
               animationDelay: `200ms`,
@@ -329,7 +329,7 @@ export default function PricingCalculator() {
               animationFillMode: "backwards",
             }}
           >
-            <div className="space-y-2">
+            <div>
               <Label
                 className="whitespace-nowrap text-base font-medium text-gray-900 sm:text-sm/7 dark:text-gray-50"
                 htmlFor="storage"
@@ -337,6 +337,7 @@ export default function PricingCalculator() {
                 Storage (GB)
               </Label>
               <Input
+                className="mt-2"
                 id="storage"
                 type="number"
                 min={6}
@@ -373,7 +374,7 @@ export default function PricingCalculator() {
           </div>
 
           <div
-            className="space-y-2 motion-safe:animate-revealBottom"
+            className="motion-safe:animate-revealBottom"
             style={{
               animationDuration: "500ms",
               animationDelay: `600ms`,
@@ -387,7 +388,7 @@ export default function PricingCalculator() {
               Region
             </Label>
             <Select value={region} onValueChange={setRegion}>
-              <SelectTrigger id="region" className="w-full">
+              <SelectTrigger id="region" className="mt-2 w-full">
                 <SelectValue placeholder="Select region" />
               </SelectTrigger>
               <SelectContent>
@@ -403,7 +404,7 @@ export default function PricingCalculator() {
           </div>
 
           <div
-            className="space-y-2 motion-safe:animate-revealBottom"
+            className="motion-safe:animate-revealBottom"
             style={{
               animationDuration: "500ms",
               animationDelay: `800ms`,
@@ -416,7 +417,7 @@ export default function PricingCalculator() {
             >
               Active hours per day
             </Label>
-            <div className="flex flex-nowrap gap-4">
+            <div className="mt-2 flex flex-nowrap gap-4">
               <Slider
                 value={activeHours}
                 onValueChange={setActiveHours}
@@ -426,7 +427,7 @@ export default function PricingCalculator() {
                 step={1}
                 aria-valuetext={`${activeHours[0]} hours`}
               />
-              <div className="flex h-8 w-12 items-center justify-center rounded border border-gray-300 bg-white text-sm font-medium text-gray-900 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-50">
+              <div className="flex h-8 w-12 items-center justify-center rounded-sm border border-gray-300 bg-white text-sm font-medium text-gray-900 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-50">
                 <span aria-hidden="true">{activeHours}h</span>
               </div>
             </div>

@@ -18,24 +18,28 @@ import { DataTableBulkEditor } from "./TableBulkEditor"
 import {
   ColumnDef,
   Row,
+  RowData,
+  RowSelectionState,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  useTable,
 } from "@tanstack/react-table"
 
-interface DataTableProps<TData> {
-  columns: ColumnDef<TData>[]
+import { Features, features } from "./features"
+
+interface DataTableProps<TData extends RowData> {
+  columns: ColumnDef<Features, TData, any>[]
   data: TData[]
-  onRowClick?: (row: Row<TData>) => void
+  onRowClick?: (row: Row<Features, TData>) => void
 }
 
-export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
+export function DataTable<TData extends RowData>({
+  columns,
+  data,
+}: DataTableProps<TData>) {
   const pageSize = 20
-  const [rowSelection, setRowSelection] = React.useState({})
-  const table = useReactTable({
+  const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({})
+  const table = useTable({
+    features,
     data,
     columns,
     state: {
@@ -48,11 +52,7 @@ export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
       },
     },
     enableRowSelection: true,
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     onRowSelectionChange: setRowSelection,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   })
 
   return (
@@ -88,7 +88,7 @@ export function DataTable<TData>({ columns, data }: DataTableProps<TData>) {
                 table.getRowModel().rows.map((row) => (
                   <TableRow
                     key={row.id}
-                    className="group select-none hover:bg-gray-50 hover:dark:bg-gray-900"
+                    className="group select-none hover:bg-gray-50 dark:hover:bg-gray-900"
                   >
                     {row.getVisibleCells().map((cell, index) => (
                       <TableCell

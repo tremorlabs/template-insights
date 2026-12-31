@@ -24,15 +24,19 @@ export type DropdownUserProfileProps = {
   align?: "center" | "start" | "end"
 }
 
+const subscribeNoop = () => () => {}
+
 export function DropdownUserProfile({
   children,
   align = "start",
 }: DropdownUserProfileProps) {
-  const [mounted, setMounted] = React.useState(false)
+  // false on the server and during hydration, true once mounted on the client
+  const mounted = React.useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  )
   const { theme, setTheme } = useTheme()
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
 
   if (!mounted) {
     return null
@@ -43,7 +47,7 @@ export function DropdownUserProfile({
         <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
         <DropdownMenuContent
           align={align}
-          className="!min-w-[calc(var(--radix-dropdown-menu-trigger-width))]"
+          className="min-w-[calc(var(--radix-dropdown-menu-trigger-width))]!"
         >
           <DropdownMenuLabel>emma.stone@acme.com</DropdownMenuLabel>
           <DropdownMenuGroup>

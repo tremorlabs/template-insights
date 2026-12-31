@@ -8,14 +8,16 @@ import {
   ChevronsRight,
 } from "lucide-react"
 
-import { Table } from "@tanstack/react-table"
+import { ReactTable, RowData } from "@tanstack/react-table"
 
-interface DataTablePaginationProps<TData> {
-  table: Table<TData>
+import { Features } from "./features"
+
+interface DataTablePaginationProps<TData extends RowData> {
+  table: ReactTable<Features, TData>
   pageSize: number
 }
 
-export function DataTablePagination<TData>({
+export function DataTablePagination<TData extends RowData>({
   table,
   pageSize,
 }: DataTablePaginationProps<TData>) {
@@ -51,7 +53,7 @@ export function DataTablePagination<TData>({
   ]
 
   const totalRows = table.getFilteredRowModel().rows.length
-  const currentPage = table.getState().pagination.pageIndex
+  const currentPage = table.state.pagination.pageIndex
   const firstRowIndex = currentPage * pageSize + 1
   const lastRowIndex = Math.min(totalRows, firstRowIndex + pageSize - 1)
 

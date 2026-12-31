@@ -23,12 +23,12 @@ const FilterDate = () => {
   }
 
   return (
-    <div className="space-y-2">
+    <div>
       <Label htmlFor="date-range" className="font-medium">
         Date Range
       </Label>
       <Select value={range} onValueChange={handleValueChange}>
-        <SelectTrigger id="date-range" className="w-full md:w-36">
+        <SelectTrigger id="date-range" className="mt-2 w-full md:w-36">
           <SelectValue placeholder="Select" />
         </SelectTrigger>
         <SelectContent align="end">

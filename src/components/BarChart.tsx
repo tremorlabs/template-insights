@@ -109,7 +109,7 @@ const LegendItem = ({
     <li
       className={cx(
         // base
-        "group inline-flex flex-nowrap items-center gap-1.5 whitespace-nowrap rounded py-1 pl-2 pr-1 transition",
+        "group inline-flex flex-nowrap items-center gap-1.5 whitespace-nowrap rounded-sm py-1 pl-2 pr-1 transition",
         hasOnValueChange
           ? "cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800"
           : "cursor-default",
@@ -122,7 +122,7 @@ const LegendItem = ({
       <button className="group inline-flex items-center gap-2">
         <span
           className={cx(
-            "size-2 shrink-0 rounded-sm",
+            "size-2 shrink-0 rounded-xs",
             getColorClassName(color, "bg"),
             activeLegend && activeLegend !== name
               ? "opacity-40"
@@ -188,7 +188,7 @@ const ScrollButton = ({ icon, onClick, disabled }: ScrollButtonProps) => {
       type="button"
       className={cx(
         // base
-        "group inline-flex size-5 items-center truncate rounded transition",
+        "group inline-flex size-5 items-center truncate rounded-sm transition",
         disabled
           ? "cursor-not-allowed text-gray-400 dark:text-gray-600"
           : "cursor-pointer text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-50",
@@ -330,7 +330,7 @@ const Legend = React.forwardRef<HTMLOListElement, LegendProps>((props, ref) => {
           "flex h-full",
           enableLegendSlider
             ? hasScroll?.right || hasScroll?.left
-              ? "snap-mandatory items-center overflow-auto pl-4 pr-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              ? "snap-mandatory items-center overflow-auto pl-4 pr-12 scrollbar-none [&::-webkit-scrollbar]:hidden"
               : ""
             : "flex-wrap",
         )}
@@ -442,7 +442,7 @@ const ChartTooltipRow = ({ value, name, color }: ChartTooltipRowProps) => (
     <div className="flex items-center space-x-2">
       <span
         aria-hidden="true"
-        className={cx("size-2 shrink-0 rounded-sm", color)}
+        className={cx("size-2 shrink-0 rounded-xs", color)}
       />
       <p
         className={cx(
@@ -808,7 +808,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                     <ChartTooltip
                       active={active}
                       payload={payload}
-                      label={label}
+                      label={label as string}
                       valueFormatter={valueFormatter}
                       categoryColors={categoryColors}
                     />

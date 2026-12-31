@@ -5,19 +5,20 @@ import { Button } from "@/components/Button"
 import { Checkbox } from "@/components/Checkbox"
 import { expense_statuses, Transaction } from "@/data/schema"
 import { formatters } from "@/lib/utils"
-import { ColumnDef, createColumnHelper, Row } from "@tanstack/react-table"
+import { createColumnHelper, Row } from "@tanstack/react-table"
 import { format } from "date-fns"
 import { Ellipsis } from "lucide-react"
 import { DataTableColumnHeader } from "./DataTableColumnHeader"
+import { Features } from "./features"
 
-const columnHelper = createColumnHelper<Transaction>()
+const columnHelper = createColumnHelper<Features, Transaction>()
 
 export const getColumns = ({
   onEditClick,
 }: {
-  onEditClick: (row: Row<Transaction>) => void
+  onEditClick: (row: Row<Features, Transaction>) => void
 }) =>
-  [
+  columnHelper.columns([
     columnHelper.display({
       id: "select",
       header: ({ table }) => (
@@ -140,14 +141,14 @@ export const getColumns = ({
           <Button
             variant="ghost"
             onClick={() => onEditClick?.(row)}
-            className="group aspect-square p-1.5 hover:border hover:border-gray-300 data-[state=open]:border-gray-300 data-[state=open]:bg-gray-50 hover:dark:border-gray-700 data-[state=open]:dark:border-gray-700 data-[state=open]:dark:bg-gray-900"
+            className="group aspect-square p-1.5 hover:border hover:border-gray-300 data-[state=open]:border-gray-300 data-[state=open]:bg-gray-50 dark:hover:border-gray-700 dark:data-[state=open]:border-gray-700 dark:data-[state=open]:bg-gray-900"
           >
             <Ellipsis
-              className="size-4 shrink-0 text-gray-500 group-hover:text-gray-700 group-data-[state=open]:text-gray-700 group-hover:dark:text-gray-300 group-data-[state=open]:dark:text-gray-300"
+              className="size-4 shrink-0 text-gray-500 group-hover:text-gray-700 group-data-[state=open]:text-gray-700 dark:group-hover:text-gray-300 dark:group-data-[state=open]:text-gray-300"
               aria-hidden="true"
             />
           </Button>
         )
       },
     }),
-  ] as ColumnDef<Transaction>[]
+  ])
