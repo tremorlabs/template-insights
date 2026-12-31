@@ -680,7 +680,12 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
               hide={!showXAxis}
               dataKey={index}
               interval={startEndOnly ? "preserveStartEnd" : intervalType}
-              tick={{ transform: "translate(0, 6)" }}
+              // recharts 3 renders tick labels outside the axis group, so the
+              // text classes have to be set on the ticks as well
+              tick={{
+                transform: "translate(0, 6)",
+                className: "text-xs fill-gray-500 dark:fill-gray-500",
+              }}
               ticks={
                 startEndOnly
                   ? [data[0][index], data[data.length - 1][index]]
@@ -715,7 +720,10 @@ const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(
               tickLine={false}
               type="number"
               domain={yAxisDomain as AxisDomain}
-              tick={{ transform: "translate(-3, 0)" }}
+              tick={{
+                transform: "translate(-3, 0)",
+                className: "text-xs fill-gray-500 dark:fill-gray-500",
+              }}
               fill=""
               stroke=""
               className={cx(

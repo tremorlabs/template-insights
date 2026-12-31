@@ -724,9 +724,12 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartProps>(
             ) : null}
             <XAxis
               hide={!showXAxis}
+              // recharts 3 renders tick labels outside the axis group, so the
+              // text classes have to be set on the ticks as well
               tick={{
                 transform:
                   layout !== "vertical" ? "translate(0, 6)" : undefined,
+                className: "text-xs fill-gray-500 dark:fill-gray-500",
               }}
               fill=""
               stroke=""
@@ -789,6 +792,7 @@ const BarChartVariant = React.forwardRef<HTMLDivElement, BarChartProps>(
                   layout !== "vertical"
                     ? "translate(-3, 0)"
                     : "translate(0, 0)",
+                className: "text-xs fill-gray-500 dark:fill-gray-500",
               }}
               {...(layout !== "vertical"
                 ? {
